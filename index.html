@@ -1,1 +1,167 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aether Treasury & Kulwa Ledger</title>
+    <style>
+        body { font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 16px; }
+        .container { max-width: 800px; margin: auto; }
+        .header { background: #1e293b; padding: 16px; border-radius: 12px; border-left: 5px solid #38bdf8; margin-bottom: 16px; }
+        .header h1 { margin: 0; font-size: 1.3rem; color: #38bdf8; }
+        .header p { margin: 4px 0 0; font-size: 0.85rem; color: #94a3b8; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 16px; }
+        .card { background: #1e293b; padding: 14px; border-radius: 10px; border: 1px solid #334155; }
+        .card small { color: #94a3b8; display: block; font-size: 0.75rem; }
+        .card strong { font-size: 1.2rem; color: #10b981; }
+        .card strong.warn { color: #f59e0b; }
+        .form-box { background: #1e293b; padding: 16px; border-radius: 12px; margin-bottom: 16px; border: 1px solid #334155; }
+        label { display: block; font-size: 0.85rem; margin: 10px 0 4px; color: #cbd5e1; }
+        input, select { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #fff; box-sizing: border-box; }
+        button { width: 100%; padding: 12px; margin-top: 14px; background: #0284c7; color: white; border: none; border-radius: 8px; font-weight: bold; font-size: 1rem; cursor: pointer; }
+        button:hover { background: #0369a1; }
+        .alert { padding: 10px; border-radius: 8px; margin-top: 10px; font-size: 0.85rem; display: none; }
+        .alert.error { background: #7f1d1d; color: #fecaca; display: block; }
+        .alert.success { background: #064e3b; color: #a7f3d0; display: block; }
+        table { width: 100%; border-collapse: collapse; background: #1e293b; border-radius: 10px; overflow: hidden; font-size: 0.82rem; }
+        th, td { padding: 10px; text-align: left; border-bottom: 1px solid #334155; }
+        th { background: #334155; color: #38bdf8; }
+        .dr { color: #f87171; font-weight: bold; }
+        .cr { color: #34d399; font-weight: bold; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>Aether Treasury & Kulwa Ledger AI</h1>
+        <p>Smart Contract Vault + Automated Double-Entry Accounting (CFO: 0x5B3...eddC4)</p>
+    </div>
+
+    <div class="grid">
+        <div class="card">
+            <small>Salio la Hazina (Vault)</small>
+            <strong id="vaultBalance">100,000 TZS</strong>
+        </div>
+        <div class="card">
+            <small>Ukomo wa Siku (DAILY_LIMIT)</small>
+            <strong class="warn">50,000 TZS</strong>
+        </div>
+        <div class="card">
+            <small>Imetumika Leo</small>
+            <strong id="spentToday">0 TZS</strong>
+        </div>
+    </div>
+
+    <div class="form-box">
+        <h3 style="margin-top:0; font-size:1rem;">Pitisha Muamala (Smart Contract Execution)</h3>
+        <label>Anwani ya Mpokeaji (_mpokeaji)</label>
+        <input type="text" id="recipient" value="0xAb8483F64d9C6d1EcF9b849Ae677dD3315835cb2">
+
+        <label>Kiasi cha Fedha (_kiasi - TZS/Wei)</label>
+        <input type="number" id="amount" placeholder="Mfano: 20000" value="20000">
+
+        <label>Akaunti ya Uhasibu (Chart of Accounts - DR)</label>
+        <select id="accountCode">
+            <option value="5001 - Gharama za Mishahara">5001 - Gharama za Mishahara (Salaries)</option>
+            <option value="5002 - Uendeshaji & Mafuta">5002 - Uendeshaji & Mafuta (Operations)</option>
+            <option value="5003 - Manunuzi ya Vifaa">5003 - Manunuzi ya Vifaa (Supplies)</option>
+        </select>
+
+        <label>Maelezo ya Muamala</label>
+        <input type="text" id="desc" placeholder="Mfano: Malipo ya umeme na mafuta" value="Malipo ya uendeshaji ofisi">
+
+        <button onclick="pitishaMuamala()">Idhinisha & Rekodi Kihasibu</button>
+        <div id="statusMsg" class="alert"></div>
+    </div>
+
+    <h3 style="font-size:1rem;">Leja ya Uhasibu ya Moja kwa Moja (Double-Entry Journal)</h3>
+    <div style="overflow-x:auto;">
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Akaunti</th>
+                    <th>Maelezo / Hash</th>
+                    <th>Debit (DR)</th>
+                    <th>Credit (CR)</th>
+                </tr>
+            </thead>
+            <tbody id="ledgerBody">
+                <tr>
+                    <td>0</td>
+                    <td>1001 - Hazina (Vault Cash)</td>
+                    <td>Mtaji wa Kuanzia (Constructor)</td>
+                    <td class="dr">100,000</td>
+                    <td>-</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    let balance = 100000;
+    const dailyLimit = 50000;
+    let approvedToday = 0;
+    let txCount = 0;
+
+    function pitishaMuamala() {
+        const recipient = document.getElementById('recipient').value;
+        const amount = parseInt(document.getElementById('amount').value);
+        const account = document.getElementById('accountCode').value;
+        const desc = document.getElementById('desc').value;
+        const msgBox = document.getElementById('statusMsg');
+
+        if (!amount || amount <= 0) {
+            showMsg("Hitilafu (Revert): Kiasi lazima kiwe zaidi ya 0.", "error");
+            return;
+        }
+        if (amount > balance) {
+            showMsg("Hitilafu (Revert): Salio la hazina halitoshi!", "error");
+            return;
+        }
+        if (approvedToday + amount > dailyLimit) {
+            showMsg("Hitilafu (Revert): Umevuka ukomo wa matumizi ya leo (DAILY_LIMIT = 50,000)!", "error");
+            return;
+        }
+
+        // Sasisha hazina
+        balance -= amount;
+        approvedToday += amount;
+        txCount++;
+        const fakeHash = "0x" + Math.random().toString(16).substring(2, 10) + "...bfc06";
+
+        document.getElementById('vaultBalance').innerText = balance.toLocaleString() + " TZS";
+        document.getElementById('spentToday').innerText = approvedToday.toLocaleString() + " TZS";
+
+        // Ongeza maingizo ya Double-Entry (DR & CR)
+        const tbody = document.getElementById('ledgerBody');
+        tbody.innerHTML += `
+            <tr>
+                <td>#${txCount}</td>
+                <td>${account}</td>
+                <td>${desc} (${recipient.substring(0,8)}...)<br><small style="color:#38bdf8">Hash: ${fakeHash}</small></td>
+                <td class="dr">${amount.toLocaleString()}</td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>#${txCount}</td>
+                <td>1001 - Hazina (AetherVault)</td>
+                <td>Fedha zimetoka kwenye Smart Contract</td>
+                <td>-</td>
+                <td class="cr">${amount.toLocaleString()}</td>
+            </tr>
+        `;
+
+        showMsg("Muamala #" + txCount + " umepitishwa na Smart Contract na kurekodiwa kwenye Leja!", "success");
+    }
+
+    function showMsg(text, type) {
+        const msgBox = document.getElementById('statusMsg');
+        msgBox.innerText = text;
+        msgBox.className = "alert " + type;
+    }
+</script>
+</body>
+</html>
 
