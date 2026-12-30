@@ -3,38 +3,57 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aether Treasury & Kulwa Ledger</title>
+    <title>Aether Treasury & Kulwa Ledger AI v2.0</title>
     <style>
         body { font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 16px; }
-        .container { max-width: 800px; margin: auto; }
-        .header { background: #1e293b; padding: 16px; border-radius: 12px; border-left: 5px solid #38bdf8; margin-bottom: 16px; }
-        .header h1 { margin: 0; font-size: 1.3rem; color: #38bdf8; }
-        .header p { margin: 4px 0 0; font-size: 0.85rem; color: #94a3b8; }
+        .container { max-width: 850px; margin: auto; }
+        .header { background: #1e293b; padding: 16px; border-radius: 12px; border-left: 5px solid #38bdf8; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+        .header h1 { margin: 0; font-size: 1.25rem; color: #38bdf8; }
+        .header p { margin: 4px 0 0; font-size: 0.82rem; color: #94a3b8; }
+        .btn-group { display: flex; gap: 8px; }
+        .btn-sm { padding: 8px 12px; border-radius: 6px; border: none; font-size: 0.8rem; font-weight: bold; cursor: pointer; }
+        .btn-pdf { background: #10b981; color: #064e3b; }
+        .btn-reset { background: #334155; color: #cbd5e1; }
         .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 16px; }
         .card { background: #1e293b; padding: 14px; border-radius: 10px; border: 1px solid #334155; }
         .card small { color: #94a3b8; display: block; font-size: 0.75rem; }
         .card strong { font-size: 1.2rem; color: #10b981; }
         .card strong.warn { color: #f59e0b; }
-        .form-box { background: #1e293b; padding: 16px; border-radius: 12px; margin-bottom: 16px; border: 1px solid #334155; }
+        .form-box, .report-box { background: #1e293b; padding: 16px; border-radius: 12px; margin-bottom: 16px; border: 1px solid #334155; }
         label { display: block; font-size: 0.85rem; margin: 10px 0 4px; color: #cbd5e1; }
         input, select { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #fff; box-sizing: border-box; }
-        button { width: 100%; padding: 12px; margin-top: 14px; background: #0284c7; color: white; border: none; border-radius: 8px; font-weight: bold; font-size: 1rem; cursor: pointer; }
-        button:hover { background: #0369a1; }
+        button.primary { width: 100%; padding: 12px; margin-top: 14px; background: #0284c7; color: white; border: none; border-radius: 8px; font-weight: bold; font-size: 1rem; cursor: pointer; }
         .alert { padding: 10px; border-radius: 8px; margin-top: 10px; font-size: 0.85rem; display: none; }
         .alert.error { background: #7f1d1d; color: #fecaca; display: block; }
         .alert.success { background: #064e3b; color: #a7f3d0; display: block; }
-        table { width: 100%; border-collapse: collapse; background: #1e293b; border-radius: 10px; overflow: hidden; font-size: 0.82rem; }
-        th, td { padding: 10px; text-align: left; border-bottom: 1px solid #334155; }
+        table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.82rem; }
+        th, td { padding: 9px; text-align: left; border-bottom: 1px solid #334155; }
         th { background: #334155; color: #38bdf8; }
         .dr { color: #f87171; font-weight: bold; }
         .cr { color: #34d399; font-weight: bold; }
+        .total-row { background: #0f172a; font-weight: bold; border-top: 2px solid #38bdf8; }
+        h3 { margin: 0 0 10px; font-size: 1rem; color: #e2e8f0; }
+
+        @media print {
+            body { background: #fff; color: #000; padding: 0; }
+            .form-box, .btn-group { display: none !important; }
+            .card, .report-box, .header { background: #fff; border: 1px solid #ccc; color: #000; }
+            th { background: #eee; color: #000; }
+            td, th { border-bottom: 1px solid #ccc; }
+        }
     </style>
 </head>
 <body>
 <div class="container">
     <div class="header">
-        <h1>Aether Treasury & Kulwa Ledger AI</h1>
-        <p>Smart Contract Vault + Automated Double-Entry Accounting (CFO: 0x5B3...eddC4)</p>
+        <div>
+            <h1>Aether Treasury & Kulwa Ledger AI</h1>
+            <p>Smart Contract Vault + IFRS Double-Entry Accounting (CFO: 0x5B3...eddC4)</p>
+        </div>
+        <div class="btn-group">
+            <button class="btn-sm btn-pdf" onclick="window.print()">Chapisha PDF</button>
+            <button class="btn-sm btn-reset" onclick="resetDemo()">Anza Upya</button>
+        </div>
     </div>
 
     <div class="grid">
@@ -53,12 +72,12 @@
     </div>
 
     <div class="form-box">
-        <h3 style="margin-top:0; font-size:1rem;">Pitisha Muamala (Smart Contract Execution)</h3>
+        <h3>Pitisha Muamala (Smart Contract Execution)</h3>
         <label>Anwani ya Mpokeaji (_mpokeaji)</label>
         <input type="text" id="recipient" value="0xAb8483F64d9C6d1EcF9b849Ae677dD3315835cb2">
 
         <label>Kiasi cha Fedha (_kiasi - TZS/Wei)</label>
-        <input type="number" id="amount" placeholder="Mfano: 20000" value="20000">
+        <input type="number" id="amount" value="20000">
 
         <label>Akaunti ya Uhasibu (Chart of Accounts - DR)</label>
         <select id="accountCode">
@@ -68,92 +87,189 @@
         </select>
 
         <label>Maelezo ya Muamala</label>
-        <input type="text" id="desc" placeholder="Mfano: Malipo ya umeme na mafuta" value="Malipo ya uendeshaji ofisi">
+        <input type="text" id="desc" value="Malipo ya uendeshaji ofisi">
 
-        <button onclick="pitishaMuamala()">Idhinisha & Rekodi Kihasibu</button>
+        <button class="primary" onclick="pitishaMuamala()">Idhinisha & Rekodi Kihasibu</button>
         <div id="statusMsg" class="alert"></div>
     </div>
 
-    <h3 style="font-size:1rem;">Leja ya Uhasibu ya Moja kwa Moja (Double-Entry Journal)</h3>
-    <div style="overflow-x:auto;">
-        <table>
-            <thead>
-                <tr>
-                    <th>#</th>
-                    <th>Akaunti</th>
-                    <th>Maelezo / Hash</th>
-                    <th>Debit (DR)</th>
-                    <th>Credit (CR)</th>
-                </tr>
-            </thead>
-            <tbody id="ledgerBody">
-                <tr>
-                    <td>0</td>
-                    <td>1001 - Hazina (Vault Cash)</td>
-                    <td>Mtaji wa Kuanzia (Constructor)</td>
-                    <td class="dr">100,000</td>
-                    <td>-</td>
-                </tr>
-            </tbody>
-        </table>
+    <div class="report-box">
+        <h3>1. Urari wa Mahesabu (Trial Balance)</h3>
+        <div style="overflow-x:auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Akaunti</th>
+                        <th>Debit (DR)</th>
+                        <th>Credit (CR)</th>
+                    </tr>
+                </thead>
+                <tbody id="tbBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="report-box">
+        <h3>2. Mizania ya Kifedha (Statement of Financial Position / Balance Sheet)</h3>
+        <div style="overflow-x:auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Kipengele (IFRS Classification)</th>
+                        <th>Kiasi (TZS)</th>
+                    </tr>
+                </thead>
+                <tbody id="bsBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="report-box">
+        <h3>3. Leja ya Miamala (Double-Entry Journal)</h3>
+        <div style="overflow-x:auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Akaunti</th>
+                        <th>Maelezo / Hash</th>
+                        <th>Debit (DR)</th>
+                        <th>Credit (CR)</th>
+                    </tr>
+                </thead>
+                <tbody id="ledgerBody"></tbody>
+            </table>
+        </div>
     </div>
 </div>
 
 <script>
-    let balance = 100000;
-    const dailyLimit = 50000;
-    let approvedToday = 0;
-    let txCount = 0;
+    const INITIAL_CAPITAL = 100000;
+    const DAILY_LIMIT = 50000;
+
+    // Pakia data zilizohifadhiwa kwenye simu/kivinjari (LocalStorage)
+    let state = JSON.parse(localStorage.getItem('aetherLedgerState')) || {
+        balance: INITIAL_CAPITAL,
+        approvedToday: 0,
+        txCount: 0,
+        transactions: []
+    };
+
+    function saveState() {
+        localStorage.setItem('aetherLedgerState', JSON.stringify(state));
+    }
+
+    function resetDemo() {
+        if (confirm("Je, unataka kufuta miamala ya majaribio na kuanza upya na 100,000 TZS?")) {
+            localStorage.removeItem('aetherLedgerState');
+            location.reload();
+        }
+    }
 
     function pitishaMuamala() {
         const recipient = document.getElementById('recipient').value;
         const amount = parseInt(document.getElementById('amount').value);
         const account = document.getElementById('accountCode').value;
         const desc = document.getElementById('desc').value;
-        const msgBox = document.getElementById('statusMsg');
 
         if (!amount || amount <= 0) {
             showMsg("Hitilafu (Revert): Kiasi lazima kiwe zaidi ya 0.", "error");
             return;
         }
-        if (amount > balance) {
+        if (amount > state.balance) {
             showMsg("Hitilafu (Revert): Salio la hazina halitoshi!", "error");
             return;
         }
-        if (approvedToday + amount > dailyLimit) {
+        if (state.approvedToday + amount > DAILY_LIMIT) {
             showMsg("Hitilafu (Revert): Umevuka ukomo wa matumizi ya leo (DAILY_LIMIT = 50,000)!", "error");
             return;
         }
 
-        // Sasisha hazina
-        balance -= amount;
-        approvedToday += amount;
-        txCount++;
-        const fakeHash = "0x" + Math.random().toString(16).substring(2, 10) + "...bfc06";
+        state.balance -= amount;
+        state.approvedToday += amount;
+        state.txCount += 1;
+        const hash = "0x" + Math.random().toString(16).substring(2, 10) + "...bfc06";
 
-        document.getElementById('vaultBalance').innerText = balance.toLocaleString() + " TZS";
-        document.getElementById('spentToday').innerText = approvedToday.toLocaleString() + " TZS";
+        state.transactions.push({
+            id: state.txCount,
+            recipient,
+            amount,
+            account,
+            desc,
+            hash
+        });
 
-        // Ongeza maingizo ya Double-Entry (DR & CR)
-        const tbody = document.getElementById('ledgerBody');
-        tbody.innerHTML += `
+        saveState();
+        renderUI();
+        showMsg("Muamala #" + state.txCount + " umepitishwa na Smart Contract na kuhifadhiwa!", "success");
+    }
+
+    function renderUI() {
+        document.getElementById('vaultBalance').innerText = state.balance.toLocaleString() + " TZS";
+        document.getElementById('spentToday').innerText = state.approvedToday.toLocaleString() + " TZS";
+
+        // 1. Render Journal
+        let journalHTML = `
             <tr>
-                <td>#${txCount}</td>
-                <td>${account}</td>
-                <td>${desc} (${recipient.substring(0,8)}...)<br><small style="color:#38bdf8">Hash: ${fakeHash}</small></td>
-                <td class="dr">${amount.toLocaleString()}</td>
+                <td>0</td>
+                <td>1001 - Hazina (Vault Cash)</td>
+                <td>Mtaji wa Kuanzia (DR Cash / CR Capital)</td>
+                <td class="dr">${INITIAL_CAPITAL.toLocaleString()}</td>
                 <td>-</td>
             </tr>
             <tr>
-                <td>#${txCount}</td>
-                <td>1001 - Hazina (AetherVault)</td>
-                <td>Fedha zimetoka kwenye Smart Contract</td>
+                <td>0</td>
+                <td>3001 - Mtaji wa Mmiliki (Capital)</td>
+                <td>Mtaji wa awali kwenye Smart Contract</td>
                 <td>-</td>
-                <td class="cr">${amount.toLocaleString()}</td>
+                <td class="cr">${INITIAL_CAPITAL.toLocaleString()}</td>
             </tr>
         `;
 
-        showMsg("Muamala #" + txCount + " umepitishwa na Smart Contract na kurekodiwa kwenye Leja!", "success");
+        let accountTotals = {
+            "1001 - Hazina (Vault Cash)": { dr: INITIAL_CAPITAL, cr: 0 },
+            "3001 - Mtaji wa Mmiliki (Capital)": { dr: 0, cr: INITIAL_CAPITAL }
+        };
+
+        let totalExpenses = 0;
+
+        state.transactions.forEach(tx => {
+            totalExpenses += tx.amount;
+            accountTotals["1001 - Hazina (Vault Cash)"].cr += tx.amount;
+
+            if (!accountTotals[tx.account]) {
+accountTotals[tx.account] = { dr: 0, cr: 0 };
+}
+accountTotals[tx.account].dr += tx.amount;
+            journalHTML += '<tr><td>#' + tx.id + '</td><td>' + tx.account + '</td><td>' + tx.desc + ' (' + tx.recipient.substring(0,8) + '...)<br><small style="color:#38bdf8">Hash: ' + tx.hash + '</small></td><td class="dr">' + tx.amount.toLocaleString() + '</td><td>-</td></tr>' +
+                           '<tr><td>#' + tx.id + '</td><td>1001 - Hazina (Vault Cash)</td><td>Fedha zimetoka kwenye Smart Contract</td><td>-</td><td class="cr">' + tx.amount.toLocaleString() + '</td></tr>';
+        });
+
+        document.getElementById('ledgerBody').innerHTML = journalHTML;
+
+        let tbHTML = "";
+        let sumDR = 0;
+        let sumCR = 0;
+
+        for (const [acc, vals] of Object.entries(accountTotals)) {
+            const net = vals.dr - vals.cr;
+            const drBal = net > 0 ? net : 0;
+            const crBal = net < 0 ? Math.abs(net) : 0;
+            sumDR += drBal;
+            sumCR += crBal;
+
+            tbHTML += '<tr><td>' + acc + '</td><td class="dr">' + (drBal > 0 ? drBal.toLocaleString() : '-') + '</td><td class="cr">' + (crBal > 0 ? crBal.toLocaleString() : '-') + '</td></tr>';
+        }
+
+        tbHTML += '<tr class="total-row"><td>JUMLA (TOTAL TRIAL BALANCE)</td><td class="dr">' + sumDR.toLocaleString() + ' TZS</td><td class="cr">' + sumCR.toLocaleString() + ' TZS</td></tr>';
+        document.getElementById('tbBody').innerHTML = tbHTML;
+
+        const netEquity = INITIAL_CAPITAL - totalExpenses;
+        document.getElementById('bsBody').innerHTML =
+            '<tr><td><strong>MALI (ASSETS):</strong> Salio la Hazina (AetherVault Cash)</td><td><strong>' + state.balance.toLocaleString() + ' TZS</strong></td></tr>' +
+            '<tr><td><strong>MTAJI (EQUITY):</strong> Mtaji wa Awali (Capital)</td><td>' + INITIAL_CAPITAL.toLocaleString() + ' TZS</td></tr>' +
+            '<tr><td><strong>MATUMIZI (EXPENSES):</strong> Jumla ya Gharama za Siku</td><td>(' + totalExpenses.toLocaleString() + ' TZS)</td></tr>' +
+            '<tr class="total-row"><td>JUMLA YA MTAJI HALISI (TOTAL EQUITY)</td><td>' + netEquity.toLocaleString() + ' TZS</td></tr>';
     }
 
     function showMsg(text, type) {
@@ -161,7 +277,8 @@
         msgBox.innerText = text;
         msgBox.className = "alert " + type;
     }
+
+    renderUI();
 </script>
 </body>
 </html>
-
